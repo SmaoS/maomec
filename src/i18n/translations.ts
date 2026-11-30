@@ -7,6 +7,15 @@ export const nextLanguage = (language: Language): Language =>
 export const dictionary = {
   pt: portuguese,
   es: {
+    ratingTitle: "⭐ ¿Te está gustando la aplicación?",
+    ratingMessage:
+      "Tu opinión nos ayuda a seguir mejorando. Si la aplicación te ha resultado útil, ¿podrías dedicar unos segundos a calificarla en la tienda?",
+    rateNow: "Calificar ahora",
+    rateLater: "Más tarde",
+    rateNever: "No volver a mostrar",
+    ratingError:
+      "No pudimos completar la acción. Inténtalo de nuevo o elige Más tarde.",
+
     addFavorite: "Agregar a favoritos",
     removeFavorite: "Quitar de favoritos",
     threadTpiFormula: "TPI ≈ 25.4 / paso mm",
@@ -134,6 +143,14 @@ export const dictionary = {
     reuse: "Reutilizar",
   },
   en: {
+    ratingTitle: "⭐ Are you enjoying the app?",
+    ratingMessage:
+      "Your feedback helps us keep improving. If the app has been useful to you, could you take a few seconds to rate it in the store?",
+    rateNow: "Rate now",
+    rateLater: "Later",
+    rateNever: "Don’t show again",
+    ratingError: "We couldn’t complete the action. Try again or choose Later.",
+
     addFavorite: "Add to favorites",
     removeFavorite: "Remove from favorites",
     threadTpiFormula: "TPI ≈ 25.4 / pitch mm",

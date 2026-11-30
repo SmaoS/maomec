@@ -2,10 +2,8 @@ import { ConfigContext, ExpoConfig } from "expo/config";
 
 const ANDROID_TEST_APP_ID = "ca-app-pub-3940256099942544~3347511713";
 const IOS_TEST_APP_ID = "ca-app-pub-3940256099942544~1458002511";
-const ANDROID_PRODUCTION_APP_ID =
-  "ca-app-pub-7328351405221100~2738369588";
-const ANDROID_PRODUCTION_BANNER_ID =
-  "ca-app-pub-7328351405221100/9822547489";
+const ANDROID_PRODUCTION_APP_ID = "ca-app-pub-7328351405221100~2738369588";
+const ANDROID_PRODUCTION_BANNER_ID = "ca-app-pub-7328351405221100/9822547489";
 
 export default ({ config }: ConfigContext): ExpoConfig => {
   const variant = process.env.APP_VARIANT === "free" ? "free" : "pro";
@@ -21,9 +19,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ? ANDROID_PRODUCTION_APP_ID
       : ANDROID_TEST_APP_ID;
   const bannerId =
-    production && variant === "free"
-      ? ANDROID_PRODUCTION_BANNER_ID
-      : "";
+    production && variant === "free" ? ANDROID_PRODUCTION_BANNER_ID : "";
   return {
     ...config,
     name: isAndroidPro ? "MaoMec Pro" : "MaoMec",
@@ -45,9 +41,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     android: {
       package: variant === "free" ? "com.maomec.app" : "com.maomec.pro",
       blockedPermissions:
-        variant === "pro"
-          ? ["com.google.android.gms.permission.AD_ID"]
-          : [],
+        variant === "pro" ? ["com.google.android.gms.permission.AD_ID"] : [],
       versionCode:
         Number.isFinite(androidVersionCode) && androidVersionCode > 0
           ? androidVersionCode
@@ -86,6 +80,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       eas: {
         projectId: "c60d565f-b16c-4d9a-bafe-e732079b2148",
       },
+      iosAppStoreId: process.env.IOS_APP_STORE_ID ?? "",
       appVariant: variant,
       appEnvironment: production ? "production" : "development",
       admobAndroidBannerId: bannerId,

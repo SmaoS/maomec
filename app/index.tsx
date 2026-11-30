@@ -1,3 +1,4 @@
+import { RatingPrompt } from "../src/components/RatingPrompt";
 import { workshopTerms } from "../src/content/workshopTerms";
 import { HelpButton } from "../src/components/HelpButton";
 import { Ionicons } from "@expo/vector-icons";
@@ -75,6 +76,7 @@ export default function Home() {
   );
   return (
     <Screen>
+      <RatingPrompt />
       <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={{

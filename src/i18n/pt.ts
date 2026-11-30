@@ -1,5 +1,14 @@
 /** Português do Brasil, com explicações curtas para quem está aprendendo. */
 export const portuguese = {
+  ratingTitle: "⭐ Está gostando do aplicativo?",
+  ratingMessage:
+    "Sua opinião nos ajuda a melhorar. Se o aplicativo tem sido útil para você, que tal tirar alguns segundos para dar uma nota na loja?",
+  rateNow: "Avaliar agora",
+  rateLater: "Mais tarde",
+  rateNever: "Não mostrar novamente",
+  ratingError:
+    "Não foi possível concluir. Tente de novo ou escolha Mais tarde.",
+
   addFavorite: "Adicionar aos favoritos",
   removeFavorite: "Remover dos favoritos",
   threadTpiFormula: "TPI ≈ 25,4 / passo mm",

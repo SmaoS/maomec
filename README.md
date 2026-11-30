@@ -129,3 +129,10 @@ Los IDs de AdMob no son contraseñas, pero deben mantenerse centralizados y no r
 - Añadir en la política de privacidad el uso de Google Mobile Ads, los datos tratados y un mecanismo para retirar/cambiar el consentimiento cuando corresponda.
 - TODO: declarar en Google Play que Android Free contiene anuncios.
 - El proveedor solicita información de consentimiento UMP antes de inicializar AdMob y no carga anuncios si no existe permiso para solicitarlos.
+
+
+### Aviso de valoración
+
+Se muestra al volver al inicio tras guardar 5 cálculos correctamente. Mantiene los colores del tema y el idioma elegido (español, inglés o portugués). “Más tarde”, el botón Atrás y cerrar la app aplazan el siguiente aviso al menos 7 días y 5 cálculos adicionales. “No volver a mostrar” guarda la preferencia en el dispositivo. Tras abrir la tienda correctamente también se dejan de mostrar avisos; esto no implica que el usuario haya enviado una valoración.
+
+En Android, “Calificar ahora” abre la ficha de Google Play de la variante instalada (`com.maomec.app` o `com.maomec.pro`), con enlace web de respaldo. Para iOS, configura `IOS_APP_STORE_ID` con el ID numérico real de App Store antes de compilar. Sin ese ID, el aviso no aparece en iOS. No se muestra en web ni en Expo Go.
