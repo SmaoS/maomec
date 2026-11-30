@@ -1,3 +1,4 @@
+import { converterHelpPt } from "../src/content/calculatorHelp.pt";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Stack } from "expo-router";
@@ -41,7 +42,7 @@ export default function Converter() {
       let out = "",
         extra = "";
       if (mode === "mm") {
-        out = `${roundForDisplay(mmToThousandths(n))} ${language === "es" ? "milésimas" : "thousandths"}`;
+        out = `${roundForDisplay(mmToThousandths(n))} ${t("thousandthsShort")}`;
         extra = `${mmToInches(n).toFixed(4)} ${t("inches")}`;
       } else if (mode === "thou") {
         out = `${roundForDisplay(thousandthsToMm(n))} mm`;
@@ -59,7 +60,7 @@ export default function Converter() {
         error: t("invalidData"),
       };
     }
-  }, [language, mode, t, value]);
+  }, [mode, t, value]);
 
   const changeMode = (nextMode: Mode) => {
     if (nextMode === mode) return;
@@ -105,9 +106,11 @@ export default function Converter() {
         options={{
           headerRight: () => (
             <HelpButton
-              {...(language === "es"
-                ? converterHelp[mode]
-                : converterHelpEn[mode])}
+              {...{
+                es: converterHelp,
+                en: converterHelpEn,
+                pt: converterHelpPt,
+              }[language][mode]}
             />
           ),
         }}
@@ -176,16 +179,10 @@ export default function Converter() {
             <FormulaCard
               formula={
                 mode === "mm"
-                  ? language === "es"
-                    ? "pulgadas = mm / 25.4"
-                    : "inches = mm / 25.4"
+                  ? t("inchesFormula")
                   : mode === "thou"
-                    ? language === "es"
-                      ? "mm = milésimas × 0.0254"
-                      : "mm = thousandths × 0.0254"
-                    : language === "es"
-                      ? "fracción = aproximación al 1/128"
-                      : "fraction = nearest 1/128"
+                    ? t("thousandthsFormula")
+                    : t("fractionFormula")
               }
             />
           </CalculatorCard>

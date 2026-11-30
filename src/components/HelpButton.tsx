@@ -17,10 +17,12 @@ export function HelpButton({
   title,
   intro,
   sections,
+  label,
 }: {
   title: string;
   intro: string;
   sections: HelpSection[];
+  label?: string;
 }) {
   const { colors } = useTheme();
   const { t } = useI18n();
@@ -35,6 +37,11 @@ export function HelpButton({
         style={styles.button}
       >
         <Ionicons name="help-circle-outline" size={29} color={colors.primary} />
+        {label && (
+          <Text style={{ color: colors.primary, fontWeight: "600" }}>
+            {label}
+          </Text>
+        )}
       </Pressable>
       <Modal
         visible={visible}

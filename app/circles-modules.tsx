@@ -1,3 +1,7 @@
+import {
+  circlesHelpPt,
+  angularDividerHelpPt,
+} from "../src/content/calculatorHelp.pt";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Stack } from "expo-router";
@@ -67,22 +71,10 @@ export default function Circles() {
       outside: [t("module"), t("teeth"), "De = M × (Z + 2)"],
       pitch: [t("module"), "", "P = π × M"],
       fromPitch: [t("circularPitch"), "", "M = P / π"],
-      divider: [
-        t("dividerRatio"),
-        t("divisions"),
-        language === "es"
-          ? "vueltas = relación / divisiones"
-          : "turns = ratio / divisions",
-      ],
-      cutter: [
-        t("teeth"),
-        t("module"),
-        language === "es"
-          ? "selección por rango de dientes"
-          : "selection by tooth range",
-      ],
+      divider: [t("dividerRatio"), t("divisions"), t("dividerFormula")],
+      cutter: [t("teeth"), t("module"), t("cutterFormula")],
     }),
-    [language, t],
+    [t],
   );
   const calculation = useMemo(() => {
     try {
@@ -187,12 +179,14 @@ export default function Circles() {
           headerRight: () => (
             <HelpButton
               {...(angularDivider
-                ? language === "es"
-                  ? angularDividerHelp
-                  : angularDividerHelpEn
-                : language === "es"
-                  ? circlesHelp[mode]
-                  : circlesHelpEn[mode])}
+                ? {
+                    es: angularDividerHelp,
+                    en: angularDividerHelpEn,
+                    pt: angularDividerHelpPt,
+                  }[language]
+                : { es: circlesHelp, en: circlesHelpEn, pt: circlesHelpPt }[
+                    language
+                  ][mode])}
             />
           ),
         }}

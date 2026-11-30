@@ -1,3 +1,4 @@
+import { coneHelpPt } from "../src/content/calculatorHelp.pt";
 import { useMemo, useState } from "react";
 import { ScrollView, Text } from "react-native";
 import { Stack } from "expo-router";
@@ -42,7 +43,9 @@ export default function Cone() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <HelpButton {...(language === "es" ? coneHelp : coneHelpEn)} />
+            <HelpButton
+              {...{ es: coneHelp, en: coneHelpEn, pt: coneHelpPt }[language]}
+            />
           ),
         }}
       />
@@ -87,11 +90,7 @@ export default function Cone() {
               }}
             />
             <FormulaCard formula="α = atan((D − d) / (2 × L))">
-              <Text>
-                {language === "es"
-                  ? "α es el semiángulo. El ángulo incluido es 2 × α."
-                  : "α is the half-angle. The included angle is 2 × α."}
-              </Text>
+              <Text>{t("coneFormula")}</Text>
             </FormulaCard>
           </CalculatorCard>
           {r && (

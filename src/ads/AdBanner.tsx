@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n/I18nContext";
 import { ComponentType, useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import type {
@@ -11,6 +12,7 @@ import { useAds } from "./AdProvider";
 import { loadGoogleMobileAds } from "./adService";
 
 export function AdBanner() {
+  const { t } = useI18n();
   const { canRequestAds } = useAds();
   const { colors } = useTheme();
   const [nativeAds, setNativeAds] = useState<{
@@ -63,7 +65,7 @@ export function AdBanner() {
     >
       {adConfig.isTest && (
         <Text style={[styles.label, { color: colors.textSecondary }]}>
-          TEST AD
+          {t("testAd")}
         </Text>
       )}
       <NativeBannerAd

@@ -52,6 +52,7 @@ export function AppCard({
   onFavorite?: () => void;
 }) {
   const { colors } = useTheme();
+  const { t } = useI18n();
   return (
     <Pressable
       accessibilityRole="button"
@@ -76,9 +77,7 @@ export function AppCard({
             e.stopPropagation();
             onFavorite();
           }}
-          accessibilityLabel={
-            favorite ? "Quitar de favoritos" : "Agregar a favoritos"
-          }
+          accessibilityLabel={favorite ? t("removeFavorite") : t("addFavorite")}
         >
           <Ionicons
             name={favorite ? "star" : "star-outline"}

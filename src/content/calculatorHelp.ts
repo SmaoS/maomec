@@ -35,7 +35,7 @@ export const circlesHelp = {
       },
       {
         title: "Resultado",
-        body: "Obtendrás el diámetro primitivo, no el diámetro exterior que medirías con un calibrador. Se usa como referencia para diseñar el engranaje y calcular la distancia entre centros.",
+        body: "Obtendrás el diámetro primitivo, no el diámetro exterior que medirías con un calibrador (pie de rey o vernier). Se usa como referencia para diseñar el engranaje y calcular la distancia entre centros.",
       },
     ],
   },
@@ -165,11 +165,11 @@ export const coneHelp = {
     },
     {
       title: "Longitud (L)",
-      body: "Es la distancia axial, paralela al centro de la pieza, entre los puntos donde se midieron ambos diámetros.",
+      body: "Es la distancia medida a lo largo de la línea central de la pieza, entre los puntos donde se midieron ambos diámetros.",
     },
     {
       title: "Semiángulo y ángulo incluido",
-      body: "El semiángulo es la inclinación de un solo lado respecto al eje y suele usarse para orientar el carro superior. El ángulo incluido es la abertura completa del cono, de un lado al otro.",
+      body: "El semiángulo es la inclinación de un solo lado respecto a la línea central de la pieza y suele usarse para orientar el carro superior. El ángulo incluido es la abertura completa del cono, de un lado al otro.",
     },
   ],
 };
@@ -188,7 +188,7 @@ export const chordHelp = {
     },
     {
       title: "Resultado",
-      body: "La longitud de cuerda es la medida recta de centro a centro entre dos agujeros vecinos. Puedes comprobar el trazado con un calibrador usando esta distancia.",
+      body: "La longitud de cuerda es la medida recta de centro a centro entre dos agujeros vecinos. Puedes comprobar el trazado con un calibrador (pie de rey o vernier) usando esta distancia.",
     },
   ],
 };
@@ -214,7 +214,7 @@ export const converterHelp = {
     sections: [
       {
         title: "Milésimas",
-        body: "Son mil partes de una pulgada. Por ejemplo, 500 milésimas corresponden a media pulgada.",
+        body: "Cada milésima es una de las mil partes de una pulgada. Por ejemplo, 500 milésimas corresponden a media pulgada.",
       },
       {
         title: "Resultado",

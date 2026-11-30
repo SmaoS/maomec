@@ -1,3 +1,5 @@
+import { workshopTerms } from "../src/content/workshopTerms";
+import { HelpButton } from "../src/components/HelpButton";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
@@ -5,7 +7,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { AppCard, Screen, SectionHeader } from "../src/components";
 import { getFavorites, toggleFavorite } from "../src/storage/preferences";
 import { useTheme } from "../src/theme/ThemeContext";
-import { TranslationKey, useI18n } from "../src/i18n/I18nContext";
+import { nextLanguage, TranslationKey, useI18n } from "../src/i18n/I18nContext";
 import { AdBanner } from "../src/ads/AdBanner";
 const cards = [
   {
@@ -101,7 +103,7 @@ export default function Home() {
                   fontSize: 16,
                 }}
               >
-                {language === "es" ? "EN" : "ES"}
+                {nextLanguage(language).toUpperCase()}
               </Text>
             </Pressable>
             <Pressable
@@ -142,6 +144,10 @@ export default function Home() {
           </>
         )}
         {cards.map(render)}
+        <HelpButton
+          {...workshopTerms[language]}
+          label={workshopTerms[language].title}
+        />
         <AdBanner />
       </ScrollView>
     </Screen>

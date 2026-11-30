@@ -1,3 +1,4 @@
+import { chordHelpPt } from "../src/content/calculatorHelp.pt";
 import { Share, ScrollView, Text } from "react-native";
 import { useMemo, useState } from "react";
 import { Stack } from "expo-router";
@@ -34,16 +35,16 @@ export default function Chord() {
   }, [d, n, t]);
   const result = calculation.result;
   const text = result
-    ? language === "es"
-      ? `MaoMec\n\nLongitud de cuerda\nDiámetro: ${d} mm\nAgujeros: ${n}\nSeparación angular: ${roundForDisplay(result.angle)}°\nLongitud: ${roundForDisplay(result.chord)} mm`
-      : `MaoMec\n\nChord length\nDiameter: ${d} mm\nHoles: ${n}\nAngular spacing: ${roundForDisplay(result.angle)}°\nChord: ${roundForDisplay(result.chord)} mm`
+    ? `MaoMec\n\n${t("chord")}\n${t("circleDiameter")}: ${d} mm\n${t("holeCount")}: ${n}\n${t("separation")}: ${roundForDisplay(result.angle)}°\n${t("chord")}: ${roundForDisplay(result.chord)} mm`
     : "";
   return (
     <>
       <Stack.Screen
         options={{
           headerRight: () => (
-            <HelpButton {...(language === "es" ? chordHelp : chordHelpEn)} />
+            <HelpButton
+              {...{ es: chordHelp, en: chordHelpEn, pt: chordHelpPt }[language]}
+            />
           ),
         }}
       />
@@ -80,11 +81,7 @@ export default function Chord() {
               }}
             />
             <FormulaCard formula="C = D × sin(180° / N)">
-              <Text>
-                {language === "es"
-                  ? "C: cuerda · D: diámetro · N: agujeros"
-                  : "C: chord · D: diameter · N: holes"}
-              </Text>
+              <Text>{t("chordFormula")}</Text>
             </FormulaCard>
           </CalculatorCard>
           {result && (

@@ -1,3 +1,4 @@
+import { toolsHelpPt } from "../src/content/calculatorHelp.pt";
 import { Stack } from "expo-router";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -170,12 +171,14 @@ export default function Tools() {
         : tool === "feed"
           ? "feed"
           : "triangle";
-  const help = (language === "es" ? toolsHelp : toolsHelpEn)[helpKey];
+  const help = { es: toolsHelp, en: toolsHelpEn, pt: toolsHelpPt }[language][
+    helpKey
+  ];
   const formula =
     tool === "threads"
       ? submode === "first"
-        ? "TPI ≈ 25.4 / paso mm"
-        : "paso mm = 25.4 / TPI"
+        ? t("threadTpiFormula")
+        : t("threadPitchFormula")
       : tool === "speed"
         ? submode === "first"
           ? "RPM = (1000 × Vc) / (π × D)"
