@@ -57,6 +57,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     web: { favicon: "./assets/favicon.png" },
     plugins: [
+      "./plugins/withAndroidShortObjectPaths.js",
       "expo-router",
       "expo-font",
       ["expo-status-bar"],

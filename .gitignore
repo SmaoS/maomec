@@ -46,3 +46,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Local upgrade backups (may contain signing files)
+/artifacts/native-backups/
+/artifacts/package-lock.before-sdk58-repair.json

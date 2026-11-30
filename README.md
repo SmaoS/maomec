@@ -6,7 +6,9 @@ Los resultados se actualizan automáticamente cuando se completan los datos mín
 
 ## Ejecución
 
-Requiere Node.js 20 o posterior, Android Studio/SDK para Android y macOS/Xcode para compilar iOS.
+Expo SDK 58. Requiere Node.js 22.13 o posterior de la rama 22 (se recomienda 22.22.2), Android Studio/SDK para Android y macOS/Xcode para compilar iOS.
+
+Consulta [la guía de actualización manual de Expo](GUIA_ACTUALIZAR_EXPO.md) para la próxima migración.
 
 ```bash
 npm install

@@ -22,6 +22,7 @@ function Navigation() {
           name="circles-modules"
           options={{ title: t("circles") }}
         />
+        <Stack.Screen name="helical" options={{ title: t("helical") }} />
         <Stack.Screen name="cone-angle" options={{ title: t("cone") }} />
         <Stack.Screen name="chord-length" options={{ title: t("chord") }} />
         <Stack.Screen name="converter" options={{ title: t("converter") }} />

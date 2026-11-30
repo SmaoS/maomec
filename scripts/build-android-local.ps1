@@ -5,7 +5,15 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$credentialsPath = Join-Path $projectRoot "credentials\android-$Variant.json"
+$variantCredentialsPath = Join-Path $projectRoot "credentials\android-$Variant.json"
+$easCredentialsPath = Join-Path $projectRoot 'credentials.json'
+$credentialsPath = if (Test-Path -LiteralPath $variantCredentialsPath) {
+  $variantCredentialsPath
+} elseif ($Variant -eq 'pro' -and (Test-Path -LiteralPath $easCredentialsPath)) {
+  $easCredentialsPath
+} else {
+  $variantCredentialsPath
+}
 $versionsPath = Join-Path $projectRoot 'build-versions.json'
 $versions = Get-Content -Raw -LiteralPath $versionsPath | ConvertFrom-Json
 if (-not (Test-Path -LiteralPath $credentialsPath)) { throw "Falta $credentialsPath. Descarga primero las credenciales desde EAS." }
@@ -19,6 +27,10 @@ $env:APP_PLATFORM = 'android'
 $env:APP_ENV = if ($DevelopmentAds) { 'development' } else { 'production' }
 $env:LOCAL_ANDROID_SIGNING = 'true'
 $env:ANDROID_VERSION_CODE = if ($Variant -eq 'free') { [string]$versions.androidFree } else { [string]$versions.androidPro }
+$env:ORG_GRADLE_PROJECT_MAOMEC_UPLOAD_STORE_FILE = 'maomec-upload.jks'
+$env:ORG_GRADLE_PROJECT_MAOMEC_UPLOAD_STORE_PASSWORD = [string]$key.keystorePassword
+$env:ORG_GRADLE_PROJECT_MAOMEC_UPLOAD_KEY_ALIAS = [string]$key.keyAlias
+$env:ORG_GRADLE_PROJECT_MAOMEC_UPLOAD_KEY_PASSWORD = [string]$key.keyPassword
 Push-Location $projectRoot
 try {
   $androidDirectory = Join-Path $projectRoot 'android'
@@ -36,7 +48,7 @@ try {
   $task = if ($Artifact -eq 'apk') { 'assembleRelease' } else { 'bundleRelease' }
   Push-Location (Join-Path $projectRoot 'android')
   try {
-    & $gradle $task "-PMAOMEC_UPLOAD_STORE_FILE=maomec-upload.jks" "-PMAOMEC_UPLOAD_STORE_PASSWORD=$($key.keystorePassword)" "-PMAOMEC_UPLOAD_KEY_ALIAS=$($key.keyAlias)" "-PMAOMEC_UPLOAD_KEY_PASSWORD=$($key.keyPassword)"
+    & $gradle $task
   } finally {
     Pop-Location
   }
@@ -47,4 +59,8 @@ try {
 } finally {
   Pop-Location
   Remove-Item Env:LOCAL_ANDROID_SIGNING -ErrorAction SilentlyContinue
+  Remove-Item Env:ORG_GRADLE_PROJECT_MAOMEC_UPLOAD_STORE_FILE -ErrorAction SilentlyContinue
+  Remove-Item Env:ORG_GRADLE_PROJECT_MAOMEC_UPLOAD_STORE_PASSWORD -ErrorAction SilentlyContinue
+  Remove-Item Env:ORG_GRADLE_PROJECT_MAOMEC_UPLOAD_KEY_ALIAS -ErrorAction SilentlyContinue
+  Remove-Item Env:ORG_GRADLE_PROJECT_MAOMEC_UPLOAD_KEY_PASSWORD -ErrorAction SilentlyContinue
 }

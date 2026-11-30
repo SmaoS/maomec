@@ -18,6 +18,8 @@ const dictionary = {
     tools: "Herramientas",
     changeLanguage: "Cambiar idioma",
     changeTheme: "Cambiar tema",
+    helical: "Hélices en fresadora",
+    helicalDesc: "Guía de máquina, ángulo, engranajes y verificación.",
     circles: "Círculos y módulos",
     circlesDesc: "Cálculos de engranajes, módulos y divisiones.",
     cone: "Grados de cono",
@@ -121,6 +123,8 @@ const dictionary = {
     reuse: "Reutilizar",
   },
   en: {
+    helical: "Helical milling",
+    helicalDesc: "Machine setup, angle, change gears and verification.",
     workshopCalculations: "Workshop calculations",
     history: "History",
     favorites: "Favorites",

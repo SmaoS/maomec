@@ -16,6 +16,13 @@ const cards = [
     path: "/circles-modules" as const,
   },
   {
+    key: "helical",
+    titleKey: "helical" as TranslationKey,
+    descriptionKey: "helicalDesc" as TranslationKey,
+    icon: "cog-outline" as const,
+    path: "/helical" as const,
+  },
+  {
     key: "cone",
     titleKey: "cone" as TranslationKey,
     descriptionKey: "coneDesc" as TranslationKey,

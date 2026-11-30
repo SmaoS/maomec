@@ -54,3 +54,21 @@ La fresa se selecciona por el rango clásico de dientes del juego de ocho fresas
 ## Triángulos rectángulos
 
 `a² + b² = c²` y `ángulo = atan(cateto opuesto / cateto adyacente)`. Se requieren exactamente dos lados conocidos.
+
+## Fresado helicoidal
+
+Asistente `/helical`: montaje horizontal con fresa de disco y mesa orientable. Transmisión desde el husillo de mesa a la entrada del sinfín del divisor, sin otras reducciones. `R` es vueltas de entrada por vuelta de pieza; `p` es avance de mesa por vuelta del husillo en mm (para husillo de una entrada: `p = 25.4 / TPI`).
+
+- Ángulo `β` medido desde el eje, `0 < β < 90°`.
+- Avance axial por vuelta de pieza: `L = π × d / tan β`.
+- Engranaje exterior estándar sin corrección, sistema normal: `d = mn × Z / cos β`, `da = d + 2mn`.
+- Relación de velocidades entrada del divisor/husillo: `r = R × p / L`.
+- Tren simple: `r = A / B`. Tren compuesto: `r = (A / B) × (C / D)`; A conduce B, B y C solidarias, C conduce D.
+- Resultado del tren: `Lreal = R × p / r`, `βreal = atan(π × d / Lreal)`.
+- Se buscan los cinco mejores trenes por error angular absoluto, respetando la cantidad física de cada rueda. No se comprueba la geometría del soporte. Las ruedas locas y el sentido se verifican en máquina según manual.
+- Fresa de forma: orientación por dientes equivalentes `Zv = Z / cos³ β`, usando la parte entera y el juego clásico existente. Confirmar el rango del fabricante, módulo normal y presión normal; no constituye garantía del perfil generado.
+- División simple: `R / Z` vueltas de manivela; solo intervalos enteros en los círculos introducidos por el usuario. Requiere placa fija y el modo de indexado indicado por el manual, distinto de la sincronización durante el corte.
+
+Referencia: Government of India, Bharat Skills, Machinist – 2nd Year – Trade Theory (2022), fresado helicoidal y tren de ruedas: https://bharatskills.gov.in/pdf/E_Books/CTS/37/English/TT/Machinist%20-%202nd%20Year%20-%20TT%20%282022%29.pdf
+
+Los perfiles se guardan localmente; el historial conserva datos del cálculo y cantidad de comprobaciones, no certifica tolerancias. No incluye metrología con bolas.
